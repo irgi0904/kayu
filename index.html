@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexTimber & Materials | Pemasok Material Konstruksi Skala Besar</title>
+    <meta name="description" content="Mitra pemasok industrial terpercaya untuk kayu struktural, engineered boards, dan material konstruksi premium untuk proyek komersial, residensial mewah, dan infrastruktur skala nasional.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F8F6;
+            color: #111111;
+            overflow-x: hidden;
+        }
+        .bg-primary { background-color: #1A1A1A; }
+        .bg-secondary { background-color: #2D2D2D; }
+        .bg-brand-wood { background-color: #8B5E3C; }
+        .bg-brand-green { background-color: #4E7D4E; }
+        .text-brand-wood { color: #8B5E3C; }
+        .text-brand-green { color: #4E7D4E; }
+        .text-muted { color: #666666; }
+        .border-brand-wood { border-color: #8B5E3C; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F8F8F6; }
+        ::-webkit-scrollbar-thumb { background: #2D2D2D; border-radius: 4px; }
+        .text-reveal-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: block;
+        }
+        .marquee-container {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 4rem;
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            min-width: 100%;
+            gap: 4rem;
+            animation: scroll-marquee 30s linear infinite;
+        }
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        @keyframes scroll-marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .glowing-particle-bg {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(139,94,60,0.08) 0%, transparent 60%);
+            top: -25%;
+            left: -25%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <span class="w-10 h-10 bg-white flex items-center justify-center font-extrabold text-xl tracking-tighter text-[#1A1A1A] transition-transform duration-300 group-hover:scale-105 shadow-md">
+                    A<span class="text-brand-wood">M</span>
+                </span>
+                <div class="flex flex-col">
+                    <span class="text-white font-bold tracking-widest text-sm uppercase transition-colors duration-300">APEX TIMBER</span>
+                    <span class="text-xs tracking-wider text-gray-400 font-medium">INDUSTRIAL SUPPLIES</span>
+                </div>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-10">
+                <a href="#about" class="text-sm font-medium tracking-wide text-white/90 hover:text-brand-wood transition-colors duration-200">Tentang Kami</a>
+                <a href="#products" class="text-sm font-medium tracking-wide text-white/90 hover:text-brand-wood transition-colors duration-200">Produk</a>
+                <a href="#why-choose-us" class="text-sm font-medium tracking-wide text-white/90 hover:text-brand-wood transition-colors duration-200">Keunggulan</a>
+                <a href="#projects" class="text-sm font-medium tracking-wide text-white/90 hover:text-brand-wood transition-colors duration-200">Portofolio</a>
+                <a href="#testimonials" class="text-sm font-medium tracking-wide text-white/90 hover:text-brand-wood transition-colors duration-200">Kemitraan</a>
+            </nav>
+            <div class="hidden lg:flex items-center space-x-4">
+                <a href="#contact" class="px-5 py-2.5 bg-transparent border border-white/30 text-white font-medium text-xs tracking-wider uppercase hover:bg-white hover:text-primary hover:scale-105 active:scale-95 transition-all duration-300 shadow-md">
+                    Minta Penawaran
+                </a>
+                <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-brand-green text-white font-medium text-xs tracking-wider uppercase hover:bg-[#3D633D] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center space-x-2 shadow-lg shadow-brand-green/20">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 1.977 14.07 1.01 11.49 1.01 6.059 1.01 1.633 5.378 1.629 10.806c-.001 1.694.441 3.354 1.278 4.814l-.995 3.637 3.735-.98z"/></svg>
+                    <span>WhatsApp Supply Desk</span>
+                </a>
+            </div>
+            <button id="mobile-menu-toggle" class="lg:hidden text-white focus:outline-none p-2 animate-btn" aria-label="Toggle Menu">
+                <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden fixed top-[88px] left-0 w-full bg-primary border-t border-secondary/50 px-6 py-8 flex flex-col space-y-6 shadow-2xl transition-all duration-300">
+            <a href="#about" class="text-lg font-medium text-white/90">Tentang Kami</a>
+            <a href="#products" class="text-lg font-medium text-white/90">Produk</a>
+            <a href="#why-choose-us" class="text-lg font-medium text-white/90">Keunggulan</a>
+            <a href="#projects" class="text-lg font-medium text-white/90">Portofolio</a>
+            <a href="#testimonials" class="text-lg font-medium text-white/90">Kemitraan</a>
+            <hr class="border-secondary">
+            <div class="flex flex-col space-y-4">
+                <a href="#contact" class="w-full text-center py-3 bg-transparent border border-white/30 text-white font-medium text-xs tracking-wider uppercase">Minta Penawaran</a>
+                <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3 bg-brand-green text-white font-medium text-xs tracking-wider uppercase flex items-center justify-center space-x-2">
+                    <span>WhatsApp Supply Desk</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative min-h-screen flex items-center justify-center bg-primary overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <img id="hero-bg" src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=2000&q=80" alt="Fasilitas Industri Kayu" class="w-full h-full object-cover opacity-35 transform scale-110">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#1A1A1A] via-[#1A1A1A]/90 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1A1A1A] via-transparent to-transparent"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-24 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-8 space-y-8">
+                <div class="inline-flex items-center space-x-3 bg-secondary/80 border border-white/10 px-4 py-1.5 backdrop-blur-sm hero-fade">
+                    <span class="w-2 h-2 bg-brand-wood rounded-full animate-pulse"></span>
+                    <span class="text-xs font-semibold tracking-widest text-gray-300 uppercase">Rantai Pasok Skala Korporasi</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                    <span class="text-reveal-wrapper"><span class="text-reveal">Material Konstruksi Premium &</span></span>
+                    <span class="text-reveal-wrapper"><span class="text-reveal text-brand-wood font-light italic">Solusi Kayu Berkualitas</span></span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-2xl font-normal leading-relaxed hero-fade">
+                    Pemasok terpercaya berskala industrial untuk kayu struktural bermutu tinggi, papan rekayasa, dan material fondasi struktural untuk melayani proyek infrastruktur komersial serta residensial mewah.
+                </p>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 pt-4 hero-fade">
+                    <a href="#contact" class="px-8 py-4 bg-brand-wood text-white font-semibold text-sm tracking-wider uppercase hover:bg-[#724D31] hover:scale-105 active:scale-95 transition-all duration-300 text-center shadow-xl shadow-brand-wood/10">
+                        Ajukan Pengadaan / Kuotasi
+                    </a>
+                    <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-secondary border border-white/10 text-white font-semibold text-sm tracking-wider uppercase hover:bg-[#3D3D3D] hover:scale-105 active:scale-95 transition-all duration-300 text-center flex items-center justify-center space-x-3">
+                        <svg class="w-4 h-4 fill-brand-green" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 1.977 14.07 1.01 11.49 1.01 6.059 1.01 1.633 5.378 1.629 10.806c-.001 1.694.441 3.354 1.278 4.814l-.995 3.637 3.735-.98z"/></svg>
+                        <span>Hubungi WhatsApp Logistik</span>
+                    </a>
+                </div>
+            </div>
+            <div class="lg:col-span-4 lg:block hidden hero-stat-card">
+                <div class="bg-white/5 border border-white/10 p-8 backdrop-blur-md relative shadow-2xl rounded-sm">
+                    <div class="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-brand-wood"></div>
+                    <div class="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-brand-wood"></div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-wood block mb-2">Matriks Pemenuhan Operasional</span>
+                    <h3 class="text-xl font-bold text-white mb-6">Status Logistik Aktif</h3>
+                    <div class="space-y-4">
+                        <div class="border-l-2 border-brand-green pl-4 py-1">
+                            <span class="text-xs text-gray-400 block uppercase font-medium">Kapasitas Armada</span>
+                            <span class="text-sm font-semibold text-white">100% Siap Kirim Seluruh Indonesia</span>
+                        </div>
+                        <div class="border-l-2 border-brand-green pl-4 py-1">
+                            <span class="text-xs text-gray-400 block uppercase font-medium">Sertifikasi Legalitas</span>
+                            <span class="text-sm font-semibold text-white">100% Stok Bersertifikat SVLK & PEFC™</span>
+                        </div>
+                        <div class="border-l-2 border-brand-green pl-4 py-1">
+                            <span class="text-xs text-gray-400 block uppercase font-medium">Layanan Prioritas</span>
+                            <span class="text-sm font-semibold text-white">Estimasi Cepat Selesai Hari Ini</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="relative z-20 -mt-12 max-w-7xl mx-auto px-6 lg:px-8 section-reveal">
+        <div class="bg-white grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-gray-100 shadow-2xl border border-gray-200/50 rounded-sm">
+            <div class="p-8 text-center lg:text-left flex flex-col justify-center">
+                <span class="text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1A1A1A] mb-1"><span class="counter" data-target="15">0</span>+</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-muted">Tahun Pengalaman Industri</span>
+            </div>
+            <div class="p-8 text-center lg:text-left flex flex-col justify-center">
+                <span class="text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1A1A1A] mb-1"><span class="counter" data-target="2500">0</span>+</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-muted">Proyek Skala Besar Selesai</span>
+            </div>
+            <div class="p-8 text-center lg:text-left flex flex-col justify-center">
+                <span class="text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1A1A1A] mb-1"><span class="counter" data-target="500">0</span>+</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-muted">Klien Korporasi & Kontraktor</span>
+            </div>
+            <div class="p-8 text-center lg:text-left flex flex-col justify-center">
+                <span class="text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1A1A1A] mb-1"><span class="counter" data-target="100">0</span>%</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-muted">Pengiriman Tepat Waktu</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white border-b border-gray-100 overflow-hidden section-reveal">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-6 text-center">
+            <span class="text-xs font-mono tracking-widest text-muted uppercase">Dipercaya oleh Kontraktor & Pengembang Terkemuka</span>
+        </div>
+        <div class="marquee-container">
+            <div class="marquee-content font-extrabold text-2xl tracking-widest text-gray-300 uppercase items-center">
+                <span>ADHI KARYA</span><span>WASKITA</span><span>WIJAYA KARYA</span><span>PP PROPERTI</span><span>AGUNG PODOMORO</span><span>SINAR MAS LAND</span><span>CIPUTRA</span><span>SUMMARECON</span>
+            </div>
+            <div class="marquee-content font-extrabold text-2xl tracking-widest text-gray-300 uppercase items-center">
+                <span>ADHI KARYA</span><span>WASKITA</span><span>WIJAYA KARYA</span><span>PP PROPERTI</span><span>AGUNG PODOMORO</span><span>SINAR MAS LAND</span><span>CIPUTRA</span><span>SUMMARECON</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-24 lg:py-32 section-reveal">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-16 pb-8 border-b border-gray-200">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-wood block mb-3">Katalog Perusahaan</span>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-primary">
+                        Material Struktural & Arsitektural Premium
+                    </h2>
+                </div>
+                <p class="text-muted text-base max-w-md mt-4 lg:mt-0 leading-relaxed">
+                    Diproduksi dengan toleransi ketat standar internasional, siap mendukung beban struktural ekstrem proyek Anda.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="product-card group bg-white border border-gray-100 hover:border-brand-wood/30 transition-all duration-500 shadow-sm hover:shadow-2xl flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 rounded-sm">
+                    <div>
+                        <div class="relative h-64 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=800&q=80" alt="Kayu Struktural" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-300"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-primary mb-3">Kayu Struktural</h3>
+                            <p class="text-muted text-sm leading-relaxed">Kayu kering tanur dengan kapasitas beban tinggi, balok kasau, joist, dan timber frame standar komersial.</p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <a href="#contact" class="inline-flex items-center text-xs font-bold tracking-wider uppercase text-brand-wood group-hover:text-primary transition-colors duration-200">
+                            <span>Lembar Spesifikasi Teknis</span>
+                            <svg class="w-4 h-4 ml-2 transform transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card group bg-white border border-gray-100 hover:border-brand-wood/30 transition-all duration-500 shadow-sm hover:shadow-2xl flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 rounded-sm">
+                    <div>
+                        <div class="relative h-64 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Plywood & Papan Rekayasa" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-300"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-primary mb-3">Plywood & Engineered Boards</h3>
+                            <p class="text-muted text-sm leading-relaxed">Film-faced shuttering plywood kualitas terbaik, marine plywood, MDF, dan panel OSB dengan ketahanan tinggi terhadap kelembapan.</p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <a href="#contact" class="inline-flex items-center text-xs font-bold tracking-wider uppercase text-brand-wood group-hover:text-primary transition-colors duration-200">
+                            <span>Lembar Spesifikasi Teknis</span>
+                            <svg class="w-4 h-4 ml-2 transform transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card group bg-white border border-gray-100 hover:border-brand-wood/30 transition-all duration-500 shadow-sm hover:shadow-2xl flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 rounded-sm">
+                    <div>
+                        <div class="relative h-64 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=800&q=80" alt="Material Konstruksi Utama" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-300"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-primary mb-3">Material Konstruksi Utama</h3>
+                            <p class="text-muted text-sm leading-relaxed">Semen industrial mutu tinggi, besi beton tulangan, bata pracetak, dan agregat struktural untuk kebutuhan fondasi kokoh.</p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <a href="#contact" class="inline-flex items-center text-xs font-bold tracking-wider uppercase text-brand-wood group-hover:text-primary transition-colors duration-200">
+                            <span>Lembar Spesifikasi Teknis</span>
+                            <svg class="w-4 h-4 ml-2 transform transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card group bg-white border border-gray-100 hover:border-brand-wood/30 transition-all duration-500 shadow-sm hover:shadow-2xl flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 rounded-sm">
+                    <div>
+                        <div class="relative h-64 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1635422998857-bc44c17945ad?auto=format&fit=crop&w=800&q=80" alt="Solusi Atap" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-300"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-primary mb-3">Solusi Atap Modern</h3>
+                            <p class="text-muted text-sm leading-relaxed">Dek metal terinsulasi berkinerja tinggi, rangka atap baja ringan, genteng komposit, dan lapisan tahan air arsitektural.</p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <a href="#contact" class="inline-flex items-center text-xs font-bold tracking-wider uppercase text-brand-wood group-hover:text-primary transition-colors duration-200">
+                            <span>Lembar Spesifikasi Teknis</span>
+                            <svg class="w-4 h-4 ml-2 transform transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card group bg-white border border-gray-100 hover:border-brand-wood/30 transition-all duration-500 shadow-sm hover:shadow-2xl flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 rounded-sm">
+                    <div>
+                        <div class="relative h-64 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Finishing Interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-300"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-primary mb-3">Material Finishing Interior</h3>
+                            <p class="text-muted text-sm leading-relaxed">Panel kayu mewah untuk dinding, lantai parket kayu keras arsitektural, cladding akustik, dan komponen kustom dekoratif.</p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <a href="#contact" class="inline-flex items-center text-xs font-bold tracking-wider uppercase text-brand-wood group-hover:text-primary transition-colors duration-200">
+                            <span>Lembar Spesifikasi Teknis</span>
+                            <svg class="w-4 h-4 ml-2 transform transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="product-card group bg-white border border-gray-100 hover:border-brand-wood/30 transition-all duration-500 shadow-sm hover:shadow-2xl flex flex-col justify-between overflow-hidden transform hover:-translate-y-2 rounded-sm">
+                    <div>
+                        <div class="relative h-64 overflow-hidden bg-gray-100">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="Produk Kayu Industrial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors duration-300"></div>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-primary mb-3">Produk Kayu Industrial</h3>
+                            <p class="text-muted text-sm leading-relaxed">Palet kayu heavy-duty untuk logistik, kayu pengemas kustom ukuran besar, blok bantalan infrastruktur, dan kayu awet dengan perlakuan kimia khusus.</p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8">
+                        <a href="#contact" class="inline-flex items-center text-xs font-bold tracking-wider uppercase text-brand-wood group-hover:text-primary transition-colors duration-200">
+                            <span>Lembar Spesifikasi Teknis</span>
+                            <svg class="w-4 h-4 ml-2 transform transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-choose-us" class="py-24 lg:py-32 bg-primary text-white relative overflow-hidden section-reveal">
+        <div class="absolute right-0 top-0 w-96 h-96 bg-brand-wood/5 rounded-full filter blur-[120px]"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="max-w-3xl mb-20">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-wood block mb-3">Keunggulan Operasional</span>
+                <h2 class="text-3xl lg:text-5xl font-extrabold tracking-tight">Standar Akreditasi Pengadaan Institusi</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+                <div class="space-y-4 feature-item">
+                    <div class="w-12 h-12 bg-secondary flex items-center justify-center text-brand-wood border border-white/10 font-bold text-lg rounded-sm">01</div>
+                    <h3 class="text-xl font-bold">Kontrol Kualitas Super Ketat</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Setiap kelompok kayu dan papan rekayasa melewati pemindaian densitas ultrasonik otomatis untuk memastikan kualitas di atas ekspektasi ISO-9001.</p>
+                </div>
+                <div class="space-y-4 feature-item">
+                    <div class="w-12 h-12 bg-secondary flex items-center justify-center text-brand-wood border border-white/10 font-bold text-lg rounded-sm">02</div>
+                    <h3 class="text-xl font-bold">Logistik Strategis Tepat Waktu</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Armada heavy-duty kami yang dikelola dengan telemetri canggih menjamin pengiriman tepat waktu langsung ke lokasi proyek Anda.</p>
+                </div>
+                <div class="space-y-4 feature-item">
+                    <div class="w-12 h-12 bg-secondary flex items-center justify-center text-brand-wood border border-white/10 font-bold text-lg rounded-sm">03</div>
+                    <h3 class="text-xl font-bold">Kapasitas Inventaris Skala Besar</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Mengoperasikan 4 pusat logistik utama dengan total luas lebih dari 150.000 m² menjamin stabilitas pasokan material secara berkelanjutan.</p>
+                </div>
+                <div class="space-y-4 feature-item">
+                    <div class="w-12 h-12 bg-secondary flex items-center justify-center text-brand-wood border border-white/10 font-bold text-lg rounded-sm">04</div>
+                    <h3 class="text-xl font-bold">Material Bersertifikasi Resmi</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">100% inventaris kayu kami memiliki rekam jejak ekologis legal yang divalidasi oleh SVLK dan sertifikasi PEFC™ internasional.</p>
+                </div>
+                <div class="space-y-4 feature-item">
+                    <div class="w-12 h-12 bg-secondary flex items-center justify-center text-brand-wood border border-white/10 font-bold text-lg rounded-sm">05</div>
+                    <h3 class="text-xl font-bold">Harga Grosir Kompetitif</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Hubungan langsung dengan pabrik penggergajian memberikan struktur harga terbaik untuk mengamankan anggaran efisiensi proyek Anda.</p>
+                </div>
+                <div class="space-y-4 feature-item">
+                    <div class="w-12 h-12 bg-secondary flex items-center justify-center text-brand-wood border border-white/10 font-bold text-lg rounded-sm">06</div>
+                    <h3 class="text-xl font-bold">Konsultasi Arsitektur & Teknik</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Tim spesialis material kami siap berkolaborasi untuk menganalisis kebutuhan struktur berdasarkan cetak biru arsitektur Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="w-full bg-white overflow-hidden section-reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+            <div id="project-text" class="p-8 sm:p-16 lg:p-24 flex flex-col justify-center space-y-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-wood block mb-3">Portofolio Skala Besar</span>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-primary">Memperkokoh Infrastruktur Nasional</h2>
+                    <p class="text-muted text-sm mt-4 leading-relaxed max-w-xl">
+                        Produk material kami menjadi fondasi penting bagi proyek gedung pencakar langit, infrastruktur sipil, dan kawasan residensial mewah. Kami adalah mitra di balik kemegahan konstruksi modern.
+                    </p>
+                </div>
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-6">
+                        <div class="text-brand-wood font-mono text-lg font-bold pt-1">01 /</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-primary mb-1">Pengembangan Komersial</h4>
+                            <p class="text-muted text-sm leading-relaxed">Memasok sistem bekisting premium dan rangka balok struktural untuk kompleks bisnis bernilai tinggi dan gedung perkantoran mega-blok.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div class="text-brand-wood font-mono text-lg font-bold pt-1">02 /</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-primary mb-1">Kawasan Residensial Premium</h4>
+                            <p class="text-muted text-sm leading-relaxed">Menyediakan profil kayu arsitektural berkelanjutan untuk resort eksklusif dan hunian mewah ramah lingkungan.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-6">
+                        <div class="text-brand-wood font-mono text-lg font-bold pt-1">03 /</div>
+                        <div>
+                            <h4 class="text-lg font-bold text-primary mb-1">Konstruksi Industrial</h4>
+                            <p class="text-muted text-sm leading-relaxed">Menyediakan fondasi kayu berkekuatan tinggi serta cetakan beton khusus untuk sektor manufaktur dan fasilitas logistik berat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="project-image-wrap" class="relative min-h-[450px] lg:min-h-full bg-secondary overflow-hidden flex items-center justify-center">
+                <img id="project-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" alt="Operasi Derek Menara Proyek" class="w-full h-full object-cover opacity-80 transform scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-12 left-12 right-12 bg-primary/95 border-l-4 border-brand-wood p-8 backdrop-blur-sm text-white hidden sm:block shadow-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-wood block mb-1">Studi Kasus Pengadaan</span>
+                    <h4 class="text-xl font-bold tracking-tight mb-2">The Vanguard Maritime District</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed mb-4">Berhasil memasok 14.500 metrik ton kayu struktural dan marine plywood khusus dalam tenggat waktu ketat selama 60 hari operasional.</p>
+                    <div class="flex space-x-6 text-xs font-mono text-gray-400">
+                        <div>VOLUME: <span class="text-white font-bold">14.5k Ton</span></div>
+                        <div>TIMELINE: <span class="text-brand-green font-bold">100% Tepat Waktu</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24 lg:py-32 bg-[#F2F2F0] overflow-hidden section-reveal">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-wood block mb-3">Aliansi Institusional</span>
+                <h2 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-primary">Dipercaya oleh Para Pemimpin Industri</h2>
+                <p class="text-muted text-sm mt-4 leading-relaxed">Pengakuan nyata dari manajer pengadaan, insinyur proyek, dan direktur konstruksi yang menggunakan material kami.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white p-10 border border-gray-200/50 shadow-sm flex flex-col justify-between relative rounded-sm">
+                    <span class="text-6xl font-serif text-brand-wood/10 absolute top-4 left-6 pointer-events-none">“</span>
+                    <div class="relative z-10">
+                        <p class="text-primary text-sm font-medium leading-relaxed mb-8 italic">
+                            "Dalam bisnis konstruksi, keterlambatan logistik adalah kerugian besar. Apex Timber secara konsisten memenuhi tenggat waktu pengadaan kami dengan standar kayu struktural yang luar biasa untuk 4 proyek mega-blok kami."
+                        </p>
+                    </div>
+                    <div class="border-t border-gray-100 pt-6 flex items-center justify-between">
+                        <div>
+                            <h5 class="text-sm font-bold text-primary">Hendra Wijaya</h5>
+                            <p class="text-xs text-muted">Direktur Pengadaan, PT Vertex Developments</p>
+                        </div>
+                        <span class="text-xs font-mono font-bold uppercase text-brand-green bg-brand-green/5 px-2.5 py-1">Mitra Utama</span>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-white p-10 border border-gray-200/50 shadow-sm flex flex-col justify-between relative rounded-sm">
+                    <span class="text-6xl font-serif text-brand-wood/10 absolute top-4 left-6 pointer-events-none">“</span>
+                    <div class="relative z-10">
+                        <p class="text-primary text-sm font-medium leading-relaxed mb-8 italic">
+                            "Layanan kustomisasi potongan kayu dari pabrik mereka sangat menghemat waktu pemrosesan manual di lokasi. Metrik performa beban teknisnya sangat akurat dan sesuai dengan skema teknik kami."
+                        </p>
+                    </div>
+                    <div class="border-t border-gray-100 pt-6 flex items-center justify-between">
+                        <div>
+                            <h5 class="text-sm font-bold text-primary">Ir. Dahlia Sartika</h5>
+                            <p class="text-xs text-muted">Arsitek Utama Utama, Studio Omnia Indonesia</p>
+                        </div>
+                        <span class="text-xs font-mono font-bold uppercase text-brand-green bg-brand-green/5 px-2.5 py-1">Arsitek Terverifikasi</span>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-white p-10 border border-gray-200/50 shadow-sm flex flex-col justify-between relative rounded-sm">
+                    <span class="text-6xl font-serif text-brand-wood/10 absolute top-4 left-6 pointer-events-none">“</span>
+                    <div class="relative z-10">
+                        <p class="text-primary text-sm font-medium leading-relaxed mb-8 italic">
+                            "Struktur harga grosir transparan yang dipadukan dengan kepatuhan legalitas SVLK menjadikan mereka vendor default utama kami. Manajemen logistik mereka memberikan transparansi status pengiriman yang luar biasa."
+                        </p>
+                    </div>
+                    <div class="border-t border-gray-100 pt-6 flex items-center justify-between">
+                        <div>
+                            <h5 class="text-sm font-bold text-primary">Bambang Susilo</h5>
+                            <p class="text-xs text-muted">VP Infrastruktur, Nexus Civil Engineering</p>
+                        </div>
+                        <span class="text-xs font-mono font-bold uppercase text-brand-green bg-brand-green/5 px-2.5 py-1">Mitra Utama</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta-section" class="bg-primary text-white py-24 lg:py-32 relative overflow-hidden flex items-center justify-center">
+        <div class="glowing-particle-bg" id="cta-glow"></div>
+        <div class="absolute inset-0 z-0 opacity-10">
+            <div class="absolute top-0 left-0 right-0 bottom-0 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-6 lg:px-8 text-center space-y-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-wood bg-secondary px-4 py-2 border border-white/10 inline-block rounded-sm">
+                Layanan Pengadaan Material Nasional
+            </span>
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight">
+                Mari Bangun Proyek Besar <span class="text-brand-wood italic font-light">Masa Depan Anda</span> Bersama Kami
+            </h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+                Hubungi divisi estimasi komersial kami sekarang untuk mendapatkan lembar penawaran harga khusus, rekomendasi material teknis, dan pengaturan rute logistik kargo berat secara instan.
+            </p>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="mailto:procurement@apextimbercompany.com" class="px-8 py-4 bg-brand-wood text-white font-bold text-sm tracking-wider uppercase hover:bg-[#724D31] hover:scale-105 active:scale-95 transition-all duration-300 w-full sm:w-auto text-center shadow-2xl shadow-brand-wood/20 rounded-sm">
+                    Minta Dokumen Penawaran Harga
+                </a>
+                <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-brand-green text-white font-bold text-sm tracking-wider uppercase hover:bg-[#3D633D] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center space-x-3 w-full sm:w-auto text-center shadow-2xl shadow-brand-green/20 rounded-sm">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.965C16.528 1.977 14.07 1.01 11.49 1.01 6.059 1.01 1.633 5.378 1.629 10.806c-.001 1.694.441 3.354 1.278 4.814l-.995 3.637 3.735-.98z"/></svg>
+                    <span>Hubungi Meja Supply WhatsApp</span>
+                </a>
+            </div>
+            <div class="pt-8 text-xs font-mono text-gray-500 flex flex-wrap items-center justify-center gap-6">
+                <span>RATA-RATA WAKTU RESPON KUOTASI AWAL: &lt; 14 MENIT</span>
+                <span class="hidden md:inline">•</span>
+                <span>DESK ESTIMASI AKTIF HARI KERJA</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#111111] text-white pt-20 pb-12 border-t border-secondary">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div class="space-y-6">
+                <a href="#" class="flex items-center space-x-3 group">
+                    <span class="w-10 h-10 bg-white flex items-center justify-center font-extrabold text-xl tracking-tighter text-[#1A1A1A]">
+                        A<span class="text-brand-wood">M</span>
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="text-white font-bold tracking-widest text-sm uppercase">APEX TIMBER</span>
+                        <span class="text-xs tracking-wider text-gray-400 font-medium">INDUSTRIAL SUPPLIES</span>
+                    </div>
+                </a>
+                <p class="text-gray-400 text-xs leading-relaxed">
+                    Pemimpin pasar tepercaya dalam penyediaan material konstruksi industrial, pasokan kayu struktural tersertifikasi, dan manajemen rantai pasok korporasi berskala nasional.
+                </p>
+                <div class="text-xs text-gray-500 font-mono">
+                    REG ID: #98421-MILL-2026
+                </div>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold tracking-wider uppercase text-brand-wood mb-6">Portofolio Material</h4>
+                <ul class="space-y-3 text-xs text-gray-400 font-medium">
+                    <li><a href="#products" class="hover:text-white transition-colors duration-200">Kayu Struktural Oven C24</a></li>
+                    <li><a href="#products" class="hover:text-white transition-colors duration-200">Marine Shuttering Plywood</a></li>
+                    <li><a href="#products" class="hover:text-white transition-colors duration-200">Papan Rekayasa & MDF</a></li>
+                    <li><a href="#products" class="hover:text-white transition-colors duration-200">Besi Tulangan & Agregat</a></li>
+                    <li><a href="#products" class="hover:text-white transition-colors duration-200">Sistem Atap Metal Insulasi</a></li>
+                    <li><a href="#products" class="hover:text-white transition-colors duration-200">Komponen Kayu Arsitektural</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold tracking-wider uppercase text-brand-wood mb-6">Kantor Pusat Global</h4>
+                <ul class="space-y-4 text-xs text-gray-400 leading-relaxed">
+                    <li class="flex items-start space-x-3">
+                        <svg class="w-4 h-4 text-brand-wood shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Kawasan Industri Logistik, Hub Gudang Utama, Blok C-14, Jakarta, Indonesia</span>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <svg class="w-4 h-4 text-brand-wood shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <span>+62 (21) 555-9000 (Layanan Pengadaan)</span>
+                    </li>
+                    <li class="flex items-center space-x-3">
+                        <svg class="w-4 h-4 text-brand-wood shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span>desk@apextimbercompany.com</span>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-bold tracking-wider uppercase text-brand-wood mb-6">Sistem Operasional</h4>
+                <p class="text-xs text-gray-400 leading-relaxed mb-6">
+                    Pabrik penggergajian utama dan jaringan pengiriman logistik berat beroperasi penuh 24 jam sehari dalam sistem shift rotasi demi kelancaran pasokan proyek. Meja kalkulasi harga buka: Senin - Jumat / 08:00 - 18:00 WIB.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-8 h-8 bg-secondary flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-wood transition-all duration-200" aria-label="LinkedIn Perusahaan">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-8 border-t border-secondary/60 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 font-medium">
+            <p>&copy; 2026 Apex Timber & Materials. Hak Cipta Dilindungi Undang-Undang.</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="#" class="hover:text-white transition-colors">Prosedur Kepatuhan</a>
+                <a href="#" class="hover:text-white transition-colors">Keterbukaan Berkelanjutan SVLK</a>
+                <a href="#" class="hover:text-white transition-colors">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
